@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Engineer Portfolio - ARUL PETES AMALAN L</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* AWS Cloud Engineer Portfolio - Custom CSS */
+        :root {
+            --primary-blue: #0A2463;
+            --secondary-blue: #3E92CC;
+            --accent-blue: #1E90FF;
+            --light-blue: #D6EAF8;
+            --light-gray: #F8F9FA;
+            --dark-gray: #333333;
+            --white: #FFFFFF;
+            --shadow: 0 4px 12px rgba(10, 36, 99, 0.08);
+            --border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--primary-blue) !important;
+            padding-top: 0.8rem;
+            padding-bottom: 0.8rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--white) !important;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-blue);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--white) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 100px 0 60px;
+            margin-bottom: 40px;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: var(--light-blue);
+        }
+
+        .hero-summary {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Cards */
+        .portfolio-card {
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(10, 36, 99, 0.15);
+        }
+
+        .card-header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+            padding: 20px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        /* Custom badges */
+        .tech-badge {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 500;
+            margin: 5px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(62, 146, 204, 0.2);
+        }
+
+        .tech-badge:hover {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Contact info */
+        .contact-info {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-icon {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Education timeline */
+        .timeline-item {
+            border-left: 3px solid var(--secondary-blue);
+            padding-left: 25px;
+            padding-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--secondary-blue);
+        }
+
+        .timeline-date {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Skill bars */
+        .skill-category {
+            margin-bottom: 30px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-blue);
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue));
+            border-radius: 5px;
+        }
+
+        /* Project cards */
+        .project-tech {
+            font-size: 0.85rem;
+            color: var(--secondary-blue);
+            font-weight: 500;
+        }
+
+        .project-duration {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .project-responsibilities {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .project-responsibilities li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .project-responsibilities li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-blue);
+            font-weight: bold;
+        }
+
+        /* Page content */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer h5 {
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer p {
+            opacity: 0.85;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-section {
+                padding: 70px 0 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" data-page="about">AWS <span>Cloud</span> Engineer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="about">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="skills">Technical Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="projects">Projects</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Me Page -->
+    <div id="about" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="hero-title">ARUL PETES AMALAN L</h1>
+                        <h2 class="hero-subtitle">AWS Cloud Engineer</h2>
+                        <p class="hero-summary">
+                            AWS Cloud Engineer with hands-on experience in EC2, S3, IAM, and VPC. Skilled in Linux, networking, and Bash scripting. Passionate about automation, monitoring, and secure cloud architecture. Currently pursuing AWS Cloud Practitioner certification through the AWS re/Start program.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="row">
+                <!-- About Me Card -->
+                <div class="col-lg-8 mb-4">
+                    <div class="portfolio-card">
+                        <div class="card-header">
+                            <i class="fas fa-user me-2"></i> Professional Summary
+                        </div>
+                        <div class="card-body">
+                            <p>As a dedicated AWS Cloud Engineer, I specialize in designing, implementing, and maintaining robust cloud infrastructure solutions on Amazon Web Services. My expertise spans across core AWS services, infrastructure automation, and cloud security best practices.</p>
+                            
+                            <h5 class="mt-4 mb-3" style="color: var(--primary-blue);">Key Strengths</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li>Cloud Infrastructure Design & Implementation</li>
+                                        <li>AWS Service Management (EC2, S3, IAM, VPC)</li>
+                                        <li>Linux System Administration</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li>Infrastructure as Code (CloudFormation)</li>
+                                        <li>Monitoring & Performance Optimization</li>
+                                        <li>Scripting & Automation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <h5 class="mt-4 mb-3" style="color: var(--primary-blue);">Certification in Progress</h5>
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fab fa-aws fa-2x" style="color: var(--secondary-blue);"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">AWS Certified Cloud Practitioner</h6>
+                                    <p class="mb-0 text-muted">AWS re/Start Program - Expected completion: 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Card -->
+                <div class="col-lg-4 mb-4">
+                    <div class="portfolio-card">
+                        <div class="card-header">
+                            <i class="fas fa-address-card me-2"></i> Contact Information
+                        </div>
+                        <div class="card-body">
+                            <ul class="contact-info">
+                                <li>
+                                    <div class="contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Location</strong><br>
+                                        Madurai, Tamil Nadu, India
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Email</strong><br>
+                                        peteramalan3009@gmail.com
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Phone</strong><br>
+                                        +91 8838749214
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="contact-icon">
+                                        <i class="fab fa-linkedin"></i>
+                                    </div>
+                                    <div>
+                                        <strong>LinkedIn</strong><br>
+                                        <a href="https://linkedin.com/in/" target="_blank" style="color: var(--secondary-blue);">linkedin.com/in/</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="contact-icon">
+                                        <i class="fab fa-github"></i>
+                                    </div>
+                                    <div>
+                                        <strong>GitHub</strong><br>
+                                        <a href="https://github.com/" target="_blank" style="color: var(--secondary-blue);">github.com/</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="row mt-4">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="portfolio-card text-center p-4">
+                        <i class="fab fa-aws fa-3x mb-3" style="color: var(--primary-blue);"></i>
+                        <h3>5+</h3>
+                        <p class="mb-0">AWS Services</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="portfolio-card text-center p-4">
+                        <i class="fas fa-server fa-3x mb-3" style="color: var(--primary-blue);"></i>
+                        <h3>2+</h3>
+                        <p class="mb-0">Cloud Projects</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="portfolio-card text-center p-4">
+                        <i class="fas fa-code fa-3x mb-3" style="color: var(--primary-blue);"></i>
+                        <h3>3+</h3>
+                        <p class="mb-0">Scripting Tools</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="portfolio-card text-center p-4">
+                        <i class="fas fa-certificate fa-3x mb-3" style="color: var(--primary-blue);"></i>
+                        <h3>1</h3>
+                        <p class="mb-0">Certification</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Education Page -->
+    <div id="education" class="page-content">
+        <!-- Page Header -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="hero-title">Education</h1>
+                        <p class="hero-summary">
+                            My academic background and certifications that form the foundation of my cloud engineering expertise.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <!-- Education Timeline -->
+                    <div class="portfolio-card mb-5">
+                        <div class="card-header">
+                            <i class="fas fa-graduation-cap me-2"></i> Academic Qualifications
+                        </div>
+                        <div class="card-body">
+                            <!-- Bachelor's Degree -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">2020 - 2024</span>
+                                <h4>Bachelor of Engineering</h4>
+                                <h5 style="color: var(--secondary-blue);">Fatima Michael College of Engineering and Technology</h5>
+                                <p>Comprehensive engineering education with focus on computer systems, networking, and software development.</p>
+                                <div class="d-flex align-items-center mt-3">
+                                    <div class="me-4">
+                                        <span class="tech-badge">CGPA: 7.77</span>
+                                    </div>
+                                    <div>
+                                        <span class="tech-badge"><i class="fas fa-award me-1"></i> Relevant Coursework</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Higher Secondary -->
+                            <div class="timeline-item">
+                                <span class="timeline-date">2018 - 2019</span>
+                                <h4>Higher Secondary Certificate</h4>
+                                <h5 style="color: var(--secondary-blue);">St. John's Matric Hr Sec School</h5>
+                                <p>Completed higher secondary education with focus on mathematics and computer science fundamentals.</p>
+                                <div class="mt-3">
+                                    <span class="tech-badge">Score: 70%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certifications -->
+                    <div class="portfolio-card">
+                        <div class="card-header">
+                            <i class="fas fa-certificate me-2"></i> Certifications & Training
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="h-100 p-4 border rounded" style="border-color: var(--light-blue) !important;">
+                                        <div class="d-flex align-items-start">
+                                            <div class="me-3">
+                                                <i class="fab fa-aws fa-2x" style="color: var(--secondary-blue);"></i>
+                                            </div>
+                                            <div>
+                                                <h5>AWS re/Start Program</h5>
+                                                <p class="text-muted">Amazon Web Services</p>
+                                                <p>Comprehensive cloud skills training program focused on AWS Cloud Practitioner certification.</p>
+                                                <span class="tech-badge">In Progress</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="h-100 p-4 border rounded" style="border-color: var(--light-blue) !important;">
+                                        <div class="d-flex align-items-start">
+                                            <div class="me-3">
+                                                <i class="fas fa-cloud fa-2x" style="color: var(--secondary-blue);"></i>
+                                            </div>
+                                            <div>
+                                                <h5>AWS Cloud Practitioner</h5>
+                                                <p class="text-muted">Amazon Web Services</p>
+                                                <p>Foundational understanding of AWS Cloud concepts, services, and architectural best practices.</p>
+                                                <span class="tech-badge">Expected 2024</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h5 style="color: var(--primary-blue);">Additional Training</h5>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3 border rounded" style="border-color: var(--light-blue) !important;">
+                                            <i class="fab fa-linux fa-2x mb-2" style="color: var(--secondary-blue);"></i>
+                                            <h6>Linux System Administration</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3 border rounded" style="border-color: var(--light-blue) !important;">
+                                            <i class="fas fa-network-wired fa-2x mb-2" style="color: var(--secondary-blue);"></i>
+                                            <h6>Networking Fundamentals</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3 border rounded" style="border-color: var(--light-blue) !important;">
+                                            <i class="fas fa-code fa-2x mb-2" style="color: var(--secondary-blue);"></i>
+                                            <h6>Bash Scripting</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Technical Skills Page -->
+    <div id="skills" class="page-content">
+        <!-- Page Header -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="hero-title">Technical Skills</h1>
+                        <p class="hero-summary">
+                            Comprehensive cloud engineering skill set with expertise in AWS services, infrastructure management, and monitoring solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <!-- AWS Skills Card -->
+                    <div class="portfolio-card mb-5">
+                        <div class="card-header">
+                            <i class="fab fa-aws me-2"></i> AWS Cloud Platform
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="skill-category">
+                                        <h5 class="skill-name">Compute & Networking</h5>
+                                        <div class="skill-bar">
+                                            <div class="skill-level" style="width: 85%;"></div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="tech-badge">EC2</span>
+                                            <span class="tech-badge">VPC</span>
+                                            <span class="tech-badge">Lambda</span>
+                                            <span class="tech-badge">ELB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="skill-category">
+                                        <h5 class="skill-name">Storage & Database</h5>
+                                        <div class="skill-bar">
+                                            <div class="skill-level" style="width: 80%;"></div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="tech-badge">S3</span>
+                                            <span class="tech-badge">RDS</span>
+                                            <span class="tech-badge">EBS</span>
+                                            <span class="tech-badge">EFS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="skill-category">
+                                        <h5 class="skill-name">Security & Identity</h5>
+                                        <div class="skill-bar">
+                                            <div class="skill-level" style="width: 75%;"></div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="tech-badge">IAM</span>
+                                            <span class="tech-badge">KMS</span>
+                                            <span class="tech-badge">Security Groups</span>
+                                            <span class="tech-badge">WAF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="skill-category">
+                                        <h5 class="skill-name">Management & Governance</h5>
+                                        <div class="skill-bar">
+                                            <div class="skill-level" style="width: 70%;"></div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="tech-badge">CloudFormation</span>
+                                            <span class="tech-badge">CloudWatch</span>
+                                            <span class="tech-badge">CloudTrail</span>
+                                            <span class="tech-badge">AWS Config</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Technical Skills -->
+                    <div class="portfolio-card mb-5">
+                        <div class="card-header">
+                            <i class="fas fa-tools me-2"></i> Other Technical Skills
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <!-- Monitoring & Observability -->
+                                <div class="col-lg-6 mb-4">
+                                    <h5 style="color: var(--primary-blue);">
+                                        <i class="fas fa-chart-line me-2"></i> Monitoring & Observability
+                                    </h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">Grafana</span>
+                                        <span class="tech-badge">Prometheus</span>
+                                        <span class="tech-badge">AWS CloudWatch</span>
+                                        <span class="tech-badge">Alert Management</span>
+                                    </div>
+                                    <p class="mt-3">Setting up comprehensive monitoring solutions for cloud infrastructure with real-time dashboards and alerting systems.</p>
+                                </div>
+                                
+                                <!-- Operating Systems -->
+                                <div class="col-lg-6 mb-4">
+                                    <h5 style="color: var(--primary-blue);">
+                                        <i class="fas fa-desktop me-2"></i> Operating Systems
+                                    </h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">Amazon Linux</span>
+                                        <span class="tech-badge">Ubuntu</span>
+                                        <span class="tech-badge">CentOS</span>
+                                        <span class="tech-badge">Windows Server</span>
+                                    </div>
+                                    <p class="mt-3">Experienced in Linux system administration, package management, and server configuration for cloud environments.</p>
+                                </div>
+                                
+                                <!-- Version Control -->
+                                <div class="col-lg-6 mb-4">
+                                    <h5 style="color: var(--primary-blue);">
+                                        <i class="fas fa-code-branch me-2"></i> Version Control
+                                    </h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">Git</span>
+                                        <span class="tech-badge">GitHub</span>
+                                        <span class="tech-badge">Git Basics</span>
+                                        <span class="tech-badge">Repository Management</span>
+                                    </div>
+                                    <p class="mt-3">Proficient in version control workflows, branching strategies, and collaborative development practices.</p>
+                                </div>
+                                
+                                <!-- Scripting & Automation -->
+                                <div class="col-lg-6 mb-4">
+                                    <h5 style="color: var(--primary-blue);">
+                                        <i class="fas fa-code me-2"></i> Scripting & Automation
+                                    </h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">Python (Basic)</span>
+                                        <span class="tech-badge">Bash Scripting</span>
+                                        <span class="tech-badge">Automation</span>
+                                        <span class="tech-badge">CLI Tools</span>
+                                    </div>
+                                    <p class="mt-3">Creating automation scripts for routine tasks, infrastructure management, and deployment processes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skill Proficiency Levels -->
+                    <div class="portfolio-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-bar me-2"></i> Skill Proficiency Levels
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 text-center mb-4">
+                                    <div class="mb-3">
+                                        <i class="fas fa-cloud fa-3x" style="color: var(--secondary-blue);"></i>
+                                    </div>
+                                    <h5>AWS Services</h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">Advanced</span>
+                                    </div>
+                                    <p class="mt-2">EC2, S3, IAM, VPC, Lambda</p>
+                                </div>
+                                <div class="col-md-4 text-center mb-4">
+                                    <div class="mb-3">
+                                        <i class="fas fa-chart-line fa-3x" style="color: var(--secondary-blue);"></i>
+                                    </div>
+                                    <h5>Monitoring</h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">Intermediate</span>
+                                    </div>
+                                    <p class="mt-2">Grafana, Prometheus, CloudWatch</p>
+                                </div>
+                                <div class="col-md-4 text-center mb-4">
+                                    <div class="mb-3">
+                                        <i class="fas fa-code fa-3x" style="color: var(--secondary-blue);"></i>
+                                    </div>
+                                    <h5>Scripting</h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">Basic</span>
+                                    </div>
+                                    <p class="mt-2">Python, Bash, Automation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Projects Page -->
+    <div id="projects" class="page-content">
+        <!-- Page Header -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="hero-title">Projects</h1>
+                        <p class="hero-summary">
+                            Hands-on cloud engineering projects demonstrating practical implementation of AWS services and monitoring solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <!-- Main Project -->
+                    <div class="portfolio-card mb-5">
+                        <div class="card-header">
+                            <i class="fas fa-server me-2"></i> Featured Project
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <div>
+                                    <h3>EC2 Instance Performance Monitoring using Grafana and Prometheus</h3>
+                                    <p class="project-duration"><i class="far fa-calendar me-1"></i> Duration: 2 Weeks</p>
+                                </div>
+                                <div>
+                                    <span class="tech-badge">AWS</span>
+                                    <span class="tech-badge">Monitoring</span>
+                                    <span class="tech-badge">Infrastructure</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5 style="color: var(--primary-blue);">Project Description</h5>
+                                <p>Deployed a comprehensive monitoring solution on AWS to visualize real-time system performance metrics of EC2 instances. This project involved setting up the entire monitoring stack from scratch, including data collection, visualization, and alerting components.</p>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h5 style="color: var(--primary-blue);">Key Responsibilities</h5>
+                                    <ul class="project-responsibilities">
+                                        <li>Launched and configured EC2 instances with Amazon Linux</li>
+                                        <li>Installed and configured Prometheus for metrics collection</li>
+                                        <li>Set up Node Exporter for system-level metrics</li>
+                                        <li>Deployed Grafana for visualization and dashboard creation</li>
+                                        <li>Configured AWS CloudWatch alarms for critical metrics</li>
+                                        <li>Generated comprehensive performance reports</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 style="color: var(--primary-blue);">Tools & Technologies</h5>
+                                    <div class="mt-3">
+                                        <span class="tech-badge">AWS EC2</span>
+                                        <span class="tech-badge">Grafana</span>
+                                        <span class="tech-badge">Prometheus</span>
+                                        <span class="tech-badge">CloudWatch</span>
+                                        <span class="tech-badge">Amazon Linux</span>
+                                        <span class="tech-badge">Node Exporter</span>
+                                        <span class="tech-badge">Bash Scripting</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5 style="color: var(--primary-blue);">Project Outcomes</h5>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3 border rounded" style="border-color: var(--light-blue) !important;">
+                                            <i class="fas fa-tachometer-alt fa-2x mb-2" style="color: var(--secondary-blue);"></i>
+                                            <h6>Real-time Monitoring</h6>
+                                            <p class="small mb-0">Live performance metrics visualization</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3 border rounded" style="border-color: var(--light-blue) !important;">
+                                            <i class="fas fa-bell fa-2x mb-2" style="color: var(--secondary-blue);"></i>
+                                            <h6>Proactive Alerts</h6>
+                                            <p class="small mb-0">CloudWatch alarms for critical thresholds</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3 border rounded" style="border-color: var(--light-blue) !important;">
+                                            <i class="fas fa-chart-bar fa-2x mb-2" style="color: var(--secondary-blue);"></i>
+                                            <h6>Performance Reports</h6>
+                                            <p class="small mb-0">Comprehensive system performance analysis</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Projects -->
+                    <div class="portfolio-card">
+                        <div class="card-header">
+                            <i class="fas fa-project-diagram me-2"></i> Other Projects & Lab Work
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="h-100 p-4 border rounded" style="border-color: var(--light-blue) !important;">
+                                        <h5>AWS VPC Network Design</h5>
+                                        <p class="project-duration">Duration: 1 Week</p>
+                                        <p>Designed and implemented a secure VPC architecture with public and private subnets, NAT gateway, and security groups.</p>
+                                        <div class="mt-3">
+                                            <span class="tech-badge">VPC</span>
+                                            <span class="tech-badge">Subnets</span>
+                                            <span class="tech-badge">Route Tables</span>
+                                            <span class="tech-badge">Security Groups</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="h-100 p-4 border rounded" style="border-color: var(--light-blue) !important;">
+                                        <h5>S3 Static Website Hosting</h5>
+                                        <p class="project-duration">Duration: 3 Days</p>
+                                        <p>Configured Amazon S3 for static website hosting with proper bucket policies, CORS configuration, and CloudFront CDN.</p>
+                                        <div class="mt-3">
+                                            <span class="tech-badge">S3</span>
+                                            <span class="tech-badge">CloudFront</span>
+                                            <span class="tech-badge">Route 53</span>
+                                            <span class="tech-badge">IAM Policies</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h5 style="color: var(--primary-blue);">Project Highlights</h5>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3">
+                                            <div class="mb-2">
+                                                <span class="badge bg-primary" style="background-color: var(--primary-blue) !important; font-size: 1.5rem; padding: 10px 15px;">100%</span>
+                                            </div>
+                                            <h6>Cloud-Based</h6>
+                                            <p class="small mb-0">All projects deployed on AWS</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3">
+                                            <div class="mb-2">
+                                                <span class="badge bg-primary" style="background-color: var(--primary-blue) !important; font-size: 1.5rem; padding: 10px 15px;">8+</span>
+                                            </div>
+                                            <h6>AWS Services</h6>
+                                            <p class="small mb-0">Multiple services integrated</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="text-center p-3">
+                                            <div class="mb-2">
+                                                <span class="badge bg-primary" style="background-color: var(--primary-blue) !important; font-size: 1.5rem; padding: 10px 15px;">5</span>
+                                            </div>
+                                            <h6>Monitoring Tools</h6>
+                                            <p class="small mb-0">Different tools implemented</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>AWS Cloud Engineer Portfolio</h5>
+                    <p>Professional portfolio showcasing cloud engineering skills, projects, and certifications.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Quick Links</h5>
+                    <a href="#" class="text-light me-3 page-link" data-page="about">About Me</a>
+                    <a href="#" class="text-light me-3 page-link" data-page="education">Education</a>
+                    <a href="#" class="text-light me-3 page-link" data-page="skills">Skills</a>
+                    <a href="#" class="text-light page-link" data-page="projects">Projects</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 ARUL PETES AMALAN L | AWS Cloud Engineer</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript for Page Navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to switch between pages
+            function showPage(pageId) {
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update active navigation link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Update URL without refreshing (for bookmarking)
+                history.pushState(null, '', '#' + pageId);
+            }
+            
+            // Set up navigation links
+            document.querySelectorAll('.nav-link, .page-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Check URL hash on page load
+            const hash = window.location.hash.substring(1);
+            const validPages = ['about', 'education', 'skills', 'projects'];
+            
+            if (validPages.includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('about');
+            }
+            
+            // Handle browser back/forward buttons
+            window.addEventListener('popstate', function() {
+                const hash = window.location.hash.substring(1);
+                if (validPages.includes(hash)) {
+                    showPage(hash);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
